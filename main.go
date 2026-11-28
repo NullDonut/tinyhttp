@@ -18,21 +18,15 @@ type PageData struct {
 	Body  template.HTML
 }
 
-const pageHTML = `<!DOCTYPE html>
-<style>
-body{
-	background-color:#101010;
-	color:#e4e4e4;
-}
-</style>
-		<html><title>{{.Title}}</title>
-		<body>{{.Body}}</body>
-		</html>`
-
 func main() {
 
 	mux := http.NewServeMux()
-	tmpl := template.Must(template.New("page").Parse(pageHTML))
+	tempHTML, err := os.ReadFile("./templates/template.html")
+	if err != nil {
+		log.Printf("[Error]: %s \n", err)
+		return
+	}
+	tmpl := template.Must(template.New("page").Parse(string(tempHTML)))
 
 	mux.HandleFunc("GET /post/{name}", func(w http.ResponseWriter, r *http.Request) {
 		slug := r.PathValue("name")
