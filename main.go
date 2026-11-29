@@ -23,30 +23,30 @@ func main() {
 	mux := http.NewServeMux()
 	tempHTML, err := os.ReadFile("./templates/template.html")
 	if err != nil {
-		log.Printf("[Error]: %s \n", err)
+		log.Fatal(err)
 		return
 	}
 	tmpl := template.Must(template.New("page").Parse(string(tempHTML)))
 
-	mux.HandleFunc("GET /post/{name}", func(w http.ResponseWriter, r *http.Request) {
-		slug := r.PathValue("name")
+	mux.HandleFunc("GET /post/{slug}", func(w http.ResponseWriter, r *http.Request) {
+		slug := r.PathValue("slug")
 		slug = filepath.Base(slug)
-		file_path := fmt.Sprintf("posts/%s.md", slug)
+		filePath := fmt.Sprintf("posts/%s.md", slug)
 
-		data, err := os.ReadFile(file_path)
+		data, err := os.ReadFile(filePath)
 		if err != nil {
 			if errors.Is(err, os.ErrNotExist) {
-				log.Printf("[Error] Unable to find file path: %s\n", file_path)
+				log.Printf("[Error] Unable to find file path: %s\n", filePath)
 				http.NotFound(w, r)
 				return
 			} else {
-				log.Printf("[Error] Unexpected error occured: %s {%s} \n", file_path, err)
+				log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
 				http.Error(w, "500 Internal Server Error", 500)
 				return
 			}
 		}
 
-		fmt.Printf("Logged: %s\n", slug)
+		log.Printf("Logged: %s\n", slug)
 
 		var buf bytes.Buffer
 		p := parser.New()
@@ -54,7 +54,7 @@ func main() {
 
 		doc := p.Parse(data)
 		if err := h.Render(&buf, data, doc); err != nil {
-			log.Printf("[Error] Unexpected error occured: %s {%s} \n", file_path, err)
+			log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
 			http.Error(w, "500 Internal Server Error", 500)
 			return
 		}
