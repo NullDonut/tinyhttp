@@ -23,13 +23,14 @@ func main() {
 	mux := http.NewServeMux()
 	tempHTML, err := os.ReadFile("./templates/template.html")
 	if err != nil {
+		log.Printf("Template File has error: %s\n", err)
 		log.Fatal(err)
 		return
 	}
 	tmpl := template.Must(template.New("page").Parse(string(tempHTML)))
 
-	mux.HandleFunc("GET /post/{slug}", func(w http.ResponseWriter, r *http.Request) {
-		slug := r.PathValue("slug")
+	mux.HandleFunc("GET /post/{name}", func(w http.ResponseWriter, r *http.Request) {
+		slug := r.PathValue("name")
 		slug = filepath.Base(slug)
 		filePath := fmt.Sprintf("posts/%s.md", slug)
 
