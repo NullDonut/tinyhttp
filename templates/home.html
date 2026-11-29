@@ -1,0 +1,52 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>{{.Title}}</title>
+        <style>
+            @font-face {
+                font-family: "Iosevka Nerd Font";
+                src: url("https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Iosevka/IosevkaNerdFont-Regular.ttf")
+                format("truetype");
+                font-weight: normal;
+                font-style: normal;
+            }
+
+            * {
+                font-family: "Iosevka Nerd Font", monospace !important;
+            }
+            body{
+                width: 480px;
+                margin:auto;
+                position:relative;
+                background-color:#101010;
+                color:#e4e4e4;
+                font-size:20px;
+                line-height:28px;
+                margin-top:35px;
+                margin-bottom:35px;
+            }
+            pre{
+                font-size:16px;
+                background-color:#202020;
+                border: solid #191919 1px;
+                padding-top:2px;
+                padding-bottom:2px;
+                padding-left:6px;
+                padding-right:6px;
+                text-wrap:nowrap;
+                border-radius:4px;
+            }
+            a{
+                color:#EEE;
+                text-decoration-line: underline !important;
+            }
+        </style>
+    </head>
+ 
+    <body>
+        {{range .Files}}
+        <li><a href="/post/{{.}}">{{.}}</a></li>
+        {{end}}
+    </body>
+<html>
