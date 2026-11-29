@@ -4,5 +4,14 @@
 
 - Point 1
 
-My first post.[gg](hh)
+My first post.
 
+[gg](hh)
+
+
+```bash
+// Some Code sample
+
+ls -la
+cd posts/
+```
