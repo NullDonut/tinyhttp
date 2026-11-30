@@ -42,8 +42,8 @@ func main() {
 	}
 	homeTmpl := template.Must(template.New("page").Parse(string(homeHTML)))
 
+	// Home Page handler
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		// fmt.Fprintf(w, "Home Page\n\n")
 		dirs, err := os.ReadDir("posts")
 		if err != nil {
 			log.Printf("[Error] Posts directory couldn't be loaded. [%s]\n", err)
@@ -69,16 +69,17 @@ func main() {
 			Files: mdList,
 			Title: "Home",
 		}
+		w.Header().Set("Content-Type", "text/html;charset=utf-8")
 		TemplateWrite(homeTmpl, homeData, w)
-		// fmt.Fprintf(w, "%s\n", mdList)
 	})
 
+	// /post/ handler
 	mux.HandleFunc("GET /post/{slug}", func(w http.ResponseWriter, r *http.Request) {
 		slug := r.PathValue("slug")
 		isValidS := isValidSlug(slug)
 		if !isValidS {
 			http.Error(w, "400 Bad Request", 400)
-			log.Printf("[Info] Some dumb user [%s] tried a XSS vulnerabinlity lol.\n", r.RemoteAddr)
+			log.Printf("[Info] Bad request from [%s] as (%s)\n", r.RemoteAddr, slug)
 			return
 		}
 		slug = filepath.Base(slug)
@@ -109,25 +110,16 @@ func main() {
 			http.Error(w, "500 Internal Server Error", 500)
 			return
 		}
-		// fmt.Printf("Data in html: %s\n",buf)
-		// fmt.Fprintln(w, buf.String())
 		data1 := PageData{
 			Title: slug,
 			Body:  template.HTML(buf.String()),
 		}
 
 		w.Header().Set("Content-Type", "text/html;charset=utf-8")
-		//
-		// var page bytes.Buffer
-		// if err := tmpl.Execute(&page, data1); err != nil {
-		// 	http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
-		// 	log.Printf("[Error] Unexpected error occured: %s  \n", err)
-		// 	return
-		// }
-		// w.Write(page.Bytes())
 		TemplateWrite(tmpl, data1, w)
 	})
 
+	// General Server Error handler
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 		log.Fatal(err)
 	}
@@ -148,7 +140,7 @@ func isValidSlug(s string) bool {
 	}
 	return true
 }
-func TemplateWrite[T any](tmpl *template.Template, data1 T, w http.ResponseWriter) {
+func TemplateWrite(tmpl *template.Template, data1 any, w http.ResponseWriter) {
 	var page bytes.Buffer
 	if err := tmpl.Execute(&page, data1); err != nil {
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
