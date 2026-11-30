@@ -28,6 +28,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.Handle("/fonts/", http.StripPrefix("/fonts", http.FileServer(http.Dir("fonts"))))
+	mux.Handle("/images/", http.StripPrefix("/images", http.FileServer(http.Dir("images"))))
 	// Post Template
 	tempHTML, err := os.ReadFile("./templates/template.html")
 	if err != nil {
