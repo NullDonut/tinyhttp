@@ -1,0 +1,1 @@
+{bug} Code span in title drops their text

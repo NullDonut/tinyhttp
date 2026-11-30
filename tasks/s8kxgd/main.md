@@ -1,0 +1,1 @@
+Send doc to parsePost instead a data(byte[] array)

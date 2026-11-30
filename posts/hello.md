@@ -1,5 +1,8 @@
-# Heading 1
-## Heading 2
+# **Bold** start 
+
+* Key: Value
+* Color: Blue
+
 ### Heading 3
 
 - Point 1

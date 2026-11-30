@@ -4,6 +4,7 @@ package modules
 import (
 	"fmt"
 	"log"
+	"strings"
 
 	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/parser"
@@ -22,11 +23,8 @@ func Parsepost(src []byte, filePath string) (title string) {
 			if h.Level != 1 {
 				return ast.WalkContinue, nil
 			}
-			for i := range h.Children() { // Inline formatting have to figure out
-				if t, ok := i.(*ast.Text); ok {
-					headingPost = append(headingPost, t.Value.Str(src))
-				}
-			}
+			text := read_subs(h, src)
+			headingPost = append(headingPost, text)
 		}
 		return ast.WalkContinue, nil
 	})
@@ -42,4 +40,18 @@ func Parsepost(src []byte, filePath string) (title string) {
 	} else {
 		return headingPost[0]
 	}
+}
+func read_subs(n ast.Node, src []byte) string {
+	if t, ok := n.(*ast.Text); ok {
+		return t.Value.Str(src)
+	}
+	if n.ChildCount() == 0 {
+		return ""
+	}
+	builder := strings.Builder{}
+
+	for i := range n.Children() {
+		builder.WriteString(read_subs(i, src))
+	}
+	return builder.String()
 }

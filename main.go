@@ -105,6 +105,9 @@ func main() {
 		h := html.New()
 
 		title := modules.Parsepost(data, filePath)
+		if title == "nil" {
+			title = slug
+		}
 		doc := p.Parse(data)
 		if err := h.Render(&buf, data, doc); err != nil {
 			log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
