@@ -1,0 +1,1 @@
+Struct for each post storing parsed title and date

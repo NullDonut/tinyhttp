@@ -4,15 +4,15 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"github.com/yuin/goldmark/v2/parser"
+	"github.com/yuin/goldmark/v2/renderer/html"
 	"html/template"
 	"log"
 	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
-
-	"github.com/yuin/goldmark/v2/parser"
-	"github.com/yuin/goldmark/v2/renderer/html"
+	"tinyhttp/modules"
 )
 
 type PageData struct {
@@ -104,6 +104,7 @@ func main() {
 		p := parser.New()
 		h := html.New()
 
+		title := modules.Parsepost(data, filePath)
 		doc := p.Parse(data)
 		if err := h.Render(&buf, data, doc); err != nil {
 			log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
@@ -111,7 +112,7 @@ func main() {
 			return
 		}
 		data1 := PageData{
-			Title: slug,
+			Title: title,
 			Body:  template.HTML(buf.String()),
 		}
 
