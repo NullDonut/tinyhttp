@@ -7,14 +7,20 @@
         <style>
             @font-face {
                 font-family: "Iosevka Nerd Font";
-                src: url("https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Iosevka/IosevkaNerdFont-Regular.ttf")
-                format("truetype");
+                src: url("/fonts/Libron-Regular.woff2");
                 font-weight: normal;
                 font-style: normal;
             }
-
+            h1{
+                font-size:45px;
+            }
             * {
-                font-family: "Iosevka Nerd Font", monospace !important;
+                font-family: "Iosevka Nerd Font" !important;
+            }
+            hr{
+                background-color:#171717;
+                border:none;
+                height:2px;
             }
             body{
                 width: 480px;
@@ -36,6 +42,7 @@
                 padding-left:6px;
                 padding-right:6px;
                 text-wrap:nowrap;
+                font-family:monospace;
                 border-radius:4px;
             }
             a:link{
@@ -79,6 +86,7 @@
     </head>
     <body>
         <h1><a href="/">Home</a></h1>
+        <hr>
         {{.Body}}
     </body>
 </html>

@@ -27,7 +27,7 @@ type HomeData struct {
 func main() {
 
 	mux := http.NewServeMux()
-
+	mux.Handle("/fonts/", http.StripPrefix("/fonts", http.FileServer(http.Dir("fonts"))))
 	// Post Template
 	tempHTML, err := os.ReadFile("./templates/template.html")
 	if err != nil {

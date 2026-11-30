@@ -5,15 +5,17 @@
         <title>{{.Title}}</title>
         <style>
             @font-face {
-                font-family: "Iosevka Nerd Font";
-                src: url("https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Iosevka/IosevkaNerdFont-Regular.ttf")
-                format("truetype");
+                font-family: "Libron";
+                src: url("fonts/Libron-Regular.woff2");
                 font-weight: normal;
                 font-style: normal;
             }
 
             * {
-                font-family: "Iosevka Nerd Font", monospace !important;
+                font-family: "Libron" !important;
+            }
+            h1{
+                font-size:45px;
             }
             body{
                 width: 480px;
@@ -37,14 +39,68 @@
                 text-wrap:nowrap;
                 border-radius:4px;
             }
-            a{
+            a:link{
                 color:#EEE;
                 text-decoration-line: underline !important;
+                text-decoration-style : wavy;
+                text-decoration-thickness : 2px;
+                text-underline-offset:6px;
+                transition:  text-decoration-color 0.1s;
+                transition:  text-underline-offset 0.1s;
+                text-decoration-color: #73c936;
+            }
+            a:visited{
+                color:#EEE;
+                text-decoration-line: underline !important;
+                text-decoration-style : wavy;
+                text-decoration-thickness : 2px;
+                text-underline-offset:4px;
+                transition:  text-decoration-color 0.1s;
+                transition:  text-underline-offset 0.1s;
+                text-decoration-color: #73c936;
+            }
+            a:hover{
+                color:#EEE;
+                text-decoration-line: underline !important;
+                text-decoration-style : wavy;
+                text-decoration-thickness : 2px;
+                text-underline-offset:4px;
+                transition: text-decoration-color 0.1s;
+                transition:  text-underline-offset 0.1s;
+                text-decoration-color: #EEE;
+            }
+            a:active{
+                color:#EEE;
+                text-decoration-line: underline !important;
+                text-decoration-style : wavy;
+                text-decoration-thickness : 2px;
+                text-underline-offset:2px;
+                transition: text-decoration-color 0.1s;
+                transition:  text-underline-offset 0.1s;
+                text-decoration-color: #f43841;
+            }
+            ul{
+                li{
+                    margin-bottom: 8px;
+                    font-size:19px;
+                    a{
+                        text-decoration-color:#EEE !important;
+                        text-underline-offset:4px !important;
+                        text-decoration-style:dashed !important;
+                    }
+                }
+            }
+            p{
+                font-size:21px;
             }
         </style>
     </head>
  
     <body>
+        <h1><a href="/">NullDonut</a></h1>
+        <p>Hi! I am Shivansh Bansal.People call me NullDonut,and I like C.</p>
+        <p>I use void btw.</p>
+        <h2 id="blog"><a href="#blog">Blog</a></h2>
         <ul>
         {{range .Files}}
         <li><a href="/post/{{.}}">{{.}}</a></li>
