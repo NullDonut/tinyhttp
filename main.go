@@ -88,7 +88,12 @@ func main() {
 				continue
 			}
 
-			if title == "nil" {
+			if title == "empty" {
+				// log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
+				title = slug
+			}
+			if title == "mult" {
+				// log.Printf("The following document [%s] contains multiple header.\n", filePath)
 				title = slug
 			}
 

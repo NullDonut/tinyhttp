@@ -3,7 +3,7 @@ package modules
 
 import (
 	"fmt"
-	"log"
+	// "log"
 	"strings"
 
 	"github.com/yuin/goldmark/v2/ast"
@@ -32,11 +32,11 @@ func Parsepost(src []byte, filePath string) (title string) {
 		fmt.Printf("Error occurred with walking the AST: %s\n", err)
 	}
 	if len(headingPost) == 0 {
-		log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
-		return "nil"
+		// log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
+		return "empty"
 	} else if len(headingPost) > 1 {
-		log.Printf("The following document [%s] contains multiple header.\n", filePath)
-		return "nil"
+		// log.Printf("The following document [%s] contains multiple header.\n", filePath)
+		return "mult"
 	} else {
 		return strings.TrimSpace(headingPost[0])
 	}
