@@ -20,8 +20,8 @@ type PageData struct {
 	Body  template.HTML
 }
 type PostData struct {
-	FilePath string
-	Slug     string
+	Slug  string
+	Title string
 }
 type HomeData struct {
 	Title string
