@@ -19,9 +19,13 @@ type PageData struct {
 	Title string
 	Body  template.HTML
 }
+type PostData struct {
+	FilePath string
+	Slug     string
+}
 type HomeData struct {
 	Title string
-	Files []string
+	Posts []PostData
 }
 
 func main() {
@@ -45,13 +49,17 @@ func main() {
 
 	// Home Page handler
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+
+		// Read posts
 		dirs, err := os.ReadDir("posts")
 		if err != nil {
 			log.Printf("[Error] Posts directory couldn't be loaded. [%s]\n", err)
 			http.Error(w, "500 Internal Server Error", 500)
 			return
 		}
-		var mdList []string
+		var postList []PostData
+
+		// Iterate through each file
 		for _, s := range dirs {
 			if s.IsDir() {
 				continue
@@ -60,15 +68,35 @@ func main() {
 			if !strings.HasSuffix(name, ".md") {
 				continue
 			}
+			filePath := fmt.Sprintf("posts/%s", name)
+			data, err := os.ReadFile(filePath)
+			if err != nil {
+				if errors.Is(err, os.ErrNotExist) {
+					log.Printf("[Error] Unable to find file path: %s\n", filePath)
+					http.NotFound(w, r)
+					return
+				} else {
+					log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
+					http.Error(w, "500 Internal Server Error", 500)
+					return
+				}
+			}
+			title := modules.Parsepost(data, filePath)
+
 			slug := strings.TrimSuffix(name, ".md")
 			if !isValidSlug(slug) {
 				continue
 			}
-			mdList = append(mdList, slug)
+
+			if title == "nil" {
+				title = slug
+			}
+
+			postList = append(postList, PostData{slug, title})
 		}
 		homeData := HomeData{
-			Files: mdList,
 			Title: "Home",
+			Posts: postList,
 		}
 		w.Header().Set("Content-Type", "text/html;charset=utf-8")
 		TemplateWrite(homeTmpl, homeData, w)

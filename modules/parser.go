@@ -38,7 +38,7 @@ func Parsepost(src []byte, filePath string) (title string) {
 		log.Printf("The following document [%s] contains multiple header.\n", filePath)
 		return "nil"
 	} else {
-		return headingPost[0]
+		return strings.TrimSpace(headingPost[0])
 	}
 }
 func read_subs(n ast.Node, src []byte) string {
