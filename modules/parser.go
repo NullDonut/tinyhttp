@@ -3,6 +3,7 @@ package modules
 // package main
 import (
 	// "fmt"
+	"fmt"
 	"log"
 	// "strings"
 
@@ -17,6 +18,9 @@ type ParsedData struct {
 }
 
 func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData {
+
+	/**  Still kept cause i might need at a fallback to yaml **/
+
 	// headingPost := make([]string, 0)
 	//
 	// err := ast.Walk(doc, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
@@ -56,6 +60,7 @@ func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData
 		}
 		// return slug
 	}
+	fmt.Printf("%s -> %v\n", slug, publishedStatus)
 	var pdata ParsedData = ParsedData{
 		Title:     rawTitle,
 		PubStatus: publishedStatus,
