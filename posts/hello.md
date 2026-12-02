@@ -1,5 +1,6 @@
 ---
 Title: goldmark-meta
+Date: 2026-12-02
 Published: true
 Summary: Add YAML metadata to the document
 Tags:

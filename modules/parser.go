@@ -4,6 +4,7 @@ package modules
 import (
 	// "fmt"
 	"log"
+	"time"
 	// "strings"
 
 	// "github.com/yuin/goldmark-meta/v2"
@@ -14,6 +15,7 @@ import (
 type ParsedData struct {
 	Title     string
 	PubStatus bool
+	Date      time.Time
 }
 
 func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData {
@@ -51,6 +53,8 @@ func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData
 	metaData := doc.(*ast.Document).Metadata()
 	rawTitle, ok := metaData["Title"].(string)
 	publishedStatus, _ := metaData["Published"].(bool)
+	rawDate, _ := metaData["Date"].(time.Time)
+
 	if !ok || rawTitle == "" {
 		if log_error {
 			if rawTitle == "" {
@@ -62,13 +66,14 @@ func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData
 	var pdata ParsedData = ParsedData{
 		Title:     rawTitle,
 		PubStatus: publishedStatus,
+		Date:      rawDate,
 	}
 
-	// if publishedStatus == "false" {
-	// 	pdata.pubStatus = false
-	// } else if publishedStatus == "true" || publishedStatus == "" {
-	// 	pdata.pubStatus = true
-	// }
+	if publishedStatus == false {
+		pdata.PubStatus = false
+	} else {
+		pdata.PubStatus = true
+	}
 	return pdata
 }
 

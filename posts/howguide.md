@@ -2,6 +2,7 @@
 Title: This site is not HTML
 Published: true
 Summary: Add YAML metadata to the document
+Date: 2026-12-02
 Tags:
     - markdown
     - goldmark

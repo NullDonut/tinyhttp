@@ -21,6 +21,7 @@ import (
 type PageData struct {
 	Title string
 	Body  template.HTML
+	Date  string
 }
 type PostData struct {
 	Slug  string
@@ -182,6 +183,7 @@ func main() {
 		data1 := PageData{
 			Title: pdata.Title,
 			Body:  template.HTML(buf.String()),
+			Date:  pdata.Date.Format("2006-01-02"),
 		}
 
 		w.Header().Set("Content-Type", "text/html;charset=utf-8")
