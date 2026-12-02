@@ -3,7 +3,6 @@ package modules
 // package main
 import (
 	// "fmt"
-	"fmt"
 	"log"
 	// "strings"
 
@@ -60,7 +59,6 @@ func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData
 		}
 		// return slug
 	}
-	fmt.Printf("%s -> %v\n", slug, publishedStatus)
 	var pdata ParsedData = ParsedData{
 		Title:     rawTitle,
 		PubStatus: publishedStatus,
