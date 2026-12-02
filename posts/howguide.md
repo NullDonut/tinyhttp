@@ -1,3 +1,11 @@
+---
+Title: This site is not HTML
+Published: true
+Summary: Add YAML metadata to the document
+Tags:
+    - markdown
+    - goldmark
+---
 # This site is not HTML
  
 Yeahh the following you are reading is not HTML* (Yeah it parsed to HTML but from MD).This might sound dumb and you might say why bother doing all this shit.But as my legendary inspiration [mister Zozin](https://twitch.tv/tsoding) said, do it the harder way.But yeah so basically this is how this site works.

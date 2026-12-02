@@ -94,7 +94,12 @@ func main() {
 
 			// Parsing Logic
 			doc := dataToDoc(data)
-			title := modules.Parsepost(doc, data, filePath)
+			pdata := modules.Parsepost(doc, data, slug, false)
+			title := pdata.Title
+
+			if !pdata.PubStatus {
+				continue
+			}
 
 			if title == "empty" {
 				// log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
@@ -146,15 +151,25 @@ func main() {
 		// Parsing MD file
 		var buf bytes.Buffer
 		doc := dataToDoc(data)
-		title := modules.Parsepost(doc, data, filePath)
+		pdata := modules.Parsepost(doc, data, slug, true)
 
-		if title == "empty" {
-			log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
-			title = slug
+		// If Unpublished then skip
+		if !pdata.PubStatus {
+			return
 		}
-		if title == "mult" {
+
+		if pdata.Title == "empty" {
+			log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
+			pdata.Title = slug
+		}
+		if pdata.Title == "mult" {
 			log.Printf("The following document [%s] contains multiple header.\n", filePath)
-			title = slug
+			pdata.Title = slug
+		}
+
+		// If Unpublished then skip
+		if !pdata.PubStatus {
+			return
 		}
 
 		// Rendering
@@ -165,7 +180,7 @@ func main() {
 			return
 		}
 		data1 := PageData{
-			Title: title,
+			Title: pdata.Title,
 			Body:  template.HTML(buf.String()),
 		}
 

@@ -1,3 +1,13 @@
+---
+Title: goldmark-meta
+Published: true
+Summary: Add YAML metadata to the document
+Tags:
+    - markdown
+    - goldmark
+---
+
+
 # Test Blog
 
 * Key: Value
