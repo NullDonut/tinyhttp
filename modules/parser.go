@@ -1,18 +1,18 @@
-// package modules
 package modules
+
+// package main
 
 import (
 	"fmt"
 	// "log"
 	"strings"
 
+	"github.com/yuin/goldmark-meta/v2"
 	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/parser"
 )
 
-func Parsepost(src []byte, filePath string) (title string) {
-	p := parser.New()
-	doc := p.Parse(src)
+func Parsepost(doc ast.Node, src []byte, filePath string) (title string) {
 	headingPost := make([]string, 0)
 
 	err := ast.Walk(doc, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
@@ -54,4 +54,25 @@ func read_subs(n ast.Node, src []byte) string {
 		builder.WriteString(read_subs(i, src))
 	}
 	return builder.String()
+}
+
+func main2() {
+	source := []byte(`---
+Title: goldmark-meta
+Summary: Add YAML metadata to the document
+Tags:
+    - markdown
+    - goldmark
+---
+`)
+
+	document := parser.New(
+		parser.WithExtensions(
+			meta.NewParser(),
+		),
+	).Parse(source)
+	metaData := document.(*ast.Document).Metadata()
+	title := metaData["Title"]
+	fmt.Print(title)
+
 }

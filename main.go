@@ -4,8 +4,6 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"github.com/yuin/goldmark/v2/parser"
-	"github.com/yuin/goldmark/v2/renderer/html"
 	"html/template"
 	"log"
 	"net/http"
@@ -13,6 +11,11 @@ import (
 	"path/filepath"
 	"strings"
 	"tinyhttp/modules"
+
+	meta "github.com/yuin/goldmark-meta/v2"
+	"github.com/yuin/goldmark/v2/ast"
+	"github.com/yuin/goldmark/v2/parser"
+	"github.com/yuin/goldmark/v2/renderer/html"
 )
 
 type PageData struct {
@@ -61,6 +64,7 @@ func main() {
 
 		// Iterate through each file
 		for _, s := range dirs {
+			// File handler
 			if s.IsDir() {
 				continue
 			}
@@ -81,12 +85,16 @@ func main() {
 					return
 				}
 			}
-			title := modules.Parsepost(data, filePath)
 
+			// Slug
 			slug := strings.TrimSuffix(name, ".md")
 			if !isValidSlug(slug) {
 				continue
 			}
+
+			// Parsing Logic
+			doc := dataToDoc(data)
+			title := modules.Parsepost(doc, data, filePath)
 
 			if title == "empty" {
 				// log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
@@ -109,6 +117,7 @@ func main() {
 
 	// /post/ handler
 	mux.HandleFunc("GET /post/{slug}", func(w http.ResponseWriter, r *http.Request) {
+		// Slug Logic
 		slug := r.PathValue("slug")
 		isValidS := isValidSlug(slug)
 		if !isValidS {
@@ -134,11 +143,10 @@ func main() {
 
 		log.Printf("Logged: %s\n", slug)
 
+		// Parsing MD file
 		var buf bytes.Buffer
-		p := parser.New()
-		h := html.New()
-
-		title := modules.Parsepost(data, filePath)
+		doc := dataToDoc(data)
+		title := modules.Parsepost(doc, data, filePath)
 
 		if title == "empty" {
 			log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
@@ -148,7 +156,9 @@ func main() {
 			log.Printf("The following document [%s] contains multiple header.\n", filePath)
 			title = slug
 		}
-		doc := p.Parse(data)
+
+		// Rendering
+		h := html.New()
 		if err := h.Render(&buf, data, doc); err != nil {
 			log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
 			http.Error(w, "500 Internal Server Error", 500)
@@ -192,4 +202,14 @@ func TemplateWrite(tmpl *template.Template, data1 any, w http.ResponseWriter) {
 		return
 	}
 	w.Write(page.Bytes())
+}
+
+func dataToDoc(data []byte) ast.Node {
+	p := parser.New(
+		parser.WithExtensions(
+			meta.NewParser(),
+		),
+	)
+	doc := p.Parse(data)
+	return doc
 }

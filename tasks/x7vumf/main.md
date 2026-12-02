@@ -1,1 +1,0 @@
-Define some markdown format to read date and author stuff
