@@ -5,6 +5,11 @@
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>{{.Title}}</title>
         <style>
+            :root{
+              
+                --background-c:#101010;
+                --accent: #bd93f9; 
+            }
             @font-face {
                 font-family: "Libron";
                 src: url("/fonts/Libron-Regular.woff2");
@@ -35,7 +40,7 @@
                 width:100%;
                 margin:auto;
                 position:relative;
-                background-color:#101010;
+                background-color:var(--background-c);
                 color:#e4e4e4;
                 font-size:18px;
                 line-height:28px;
@@ -61,7 +66,7 @@
                 text-decoration-thickness : 2px;
                 text-underline-offset:2px;
                 transition: text-decoration-color 0.2s;
-                text-decoration-color: #73c936;
+                text-decoration-color:var(--accent);
             }
             a:visited{
                 color:#EEE;
@@ -70,7 +75,7 @@
                 text-decoration-thickness : 2px;
                 text-underline-offset:2px;
                 transition: text-decoration-color 0.2s;
-                text-decoration-color: #73c936;
+                text-decoration-color: var(--accent);
             }
             a:hover{
                 color:#EEE;
