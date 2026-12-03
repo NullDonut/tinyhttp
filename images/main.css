@@ -11,32 +11,34 @@
     font-style: normal;
 }
 
-:root{
+            :root{
                 --background-c:#101010;
                 --accent: #bd93f9; 
             }
+            *,*::before,*::after{
+                box-sizing:border-box;
+            }
 
-html{
-                width:100%;
-                height:100vh;
-                margin-left:1em;
-                margin-right:1em;
+            html{
                 text-wrap:pretty;
             }
             body{
-    font-family: "Libron" ;
+                font-family: "Libron" ;
+                overflow-wrap:anywhere;
                 max-width: 480px;
-                width:100%;
-                margin:auto;
+                margin:35px auto;
+                padding: 0 1em;
                 position:relative;
                 background-color:var(--background-c);
                 color:#e4e4e4;
                 font-size:18px;
-                line-height:28px;
+                line-height:1.6;
                 margin-top:35px;
                 margin-bottom:35px;
             }
             pre{
+                overflow-x:auto;
+                max-width:100%;
                 font-size:16px;
                 background-color:#202020;
                 border: solid #191919 1px;
@@ -89,5 +91,5 @@ html{
             }
             h1{
                 line-height: 1.2;
-                font-size:45px;
+                font-size:clamp(2rem,9vw,45px);
             }

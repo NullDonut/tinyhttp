@@ -14,19 +14,19 @@ Yeahh the following you are reading is not HTML* (Yeah it parsed to HTML but fro
 ## Working
 
 ```
-    Raw MD Files
+Raw MD Files
          |
          V
-    Fetch Title and Slugs (Via AST for parsing Title only)
+Fetch Title,Date and Slugs (Via AST and goldmark meta)
          |
          V
-    Parse the MD files using Goldmark
+Parse the MD files using Goldmark
          |
          V
-    Put the all the parsed into Template
+Put the all the parsed into Template
          |
          V
-    Boo yeah, it is done
+Boo yeah, it is done
 ```
 
 I abstracted a lot of parts for a normal guy to understand a basic functioning.
