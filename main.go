@@ -162,10 +162,15 @@ func main() {
 			http.Error(w, "500 Internal Server Error", 500)
 			return
 		}
+		dateStr := pdata.Date.Format("2006-01-02")
+		if pdata.Date.IsZero() {
+			dateStr = ""
+		}
+
 		data1 := PageData{
 			Title: pdata.Title,
 			Body:  template.HTML(buf.String()),
-			Date:  pdata.Date.Format("2006-01-02"),
+			Date:  dateStr,
 		}
 
 		w.Header().Set("Content-Type", "text/html;charset=utf-8")
