@@ -1,0 +1,1 @@
+Fix scrollable and not correctly text wrapped ui on phones
