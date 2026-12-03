@@ -47,11 +47,10 @@
                 padding-left:6px;
                 padding-right:6px;
                 text-wrap:nowrap;
-
                 border-radius:5px;
             }
             code{
-                font-family:"Iosl" !important;
+                font-family:"Iosl" monospace !important;
             }
             a:link{
                 color:#EEE;
