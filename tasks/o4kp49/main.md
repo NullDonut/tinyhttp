@@ -1,1 +1,0 @@
-Parse YAML using the goldmark-meta extension

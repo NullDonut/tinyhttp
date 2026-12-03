@@ -3,7 +3,6 @@ package modules
 // package main
 import (
 	// "fmt"
-	"log"
 	"time"
 	// "strings"
 
@@ -18,7 +17,7 @@ type ParsedData struct {
 	Date      time.Time
 }
 
-func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData {
+func Parsepost(doc ast.Node, src []byte, slug string) ParsedData {
 
 	/**  Still kept cause i might need at a fallback to yaml **/
 
@@ -51,29 +50,16 @@ func Parsepost(doc ast.Node, src []byte, slug string, log_error bool) ParsedData
 	// }
 
 	metaData := doc.(*ast.Document).Metadata()
-	rawTitle, ok := metaData["Title"].(string)
+	rawTitle, _ := metaData["Title"].(string)
 	publishedStatus, _ := metaData["Published"].(bool)
 	rawDate, _ := metaData["Date"].(time.Time)
 
-	if !ok || rawTitle == "" {
-		if log_error {
-			if rawTitle == "" {
-				log.Printf("The following document [paths/%s.md] doesn't contain a top level heading.\n", slug)
-			}
-		}
-		// return slug
-	}
 	var pdata ParsedData = ParsedData{
 		Title:     rawTitle,
 		PubStatus: publishedStatus,
 		Date:      rawDate,
 	}
 
-	if publishedStatus == false {
-		pdata.PubStatus = false
-	} else {
-		pdata.PubStatus = true
-	}
 	return pdata
 }
 

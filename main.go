@@ -86,7 +86,6 @@ func main() {
 					return
 				}
 			}
-
 			// Slug
 			slug := strings.TrimSuffix(name, ".md")
 			if !isValidSlug(slug) {
@@ -95,22 +94,14 @@ func main() {
 
 			// Parsing Logic
 			doc := dataToDoc(data)
-			pdata := modules.Parsepost(doc, data, slug, false)
-			title := pdata.Title
-
+			pdata := modules.Parsepost(doc, data, slug)
+			title := strings.TrimSpace(pdata.Title)
+			if title == "" {
+				title = slug
+			}
 			if !pdata.PubStatus {
 				continue
 			}
-
-			if title == "empty" {
-				// log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
-				title = slug
-			}
-			if title == "mult" {
-				// log.Printf("The following document [%s] contains multiple header.\n", filePath)
-				title = slug
-			}
-
 			postList = append(postList, PostData{slug, title})
 		}
 		homeData := HomeData{
@@ -152,27 +143,18 @@ func main() {
 		// Parsing MD file
 		var buf bytes.Buffer
 		doc := dataToDoc(data)
-		pdata := modules.Parsepost(doc, data, slug, true)
+		pdata := modules.Parsepost(doc, data, slug)
 
 		// If Unpublished then skip
 		if !pdata.PubStatus {
+			http.NotFound(w, r)
 			return
 		}
-
-		if pdata.Title == "empty" {
-			log.Printf("The following document [%s] doesn't contain a top level heading.\n", filePath)
-			pdata.Title = slug
+		title := strings.TrimSpace(pdata.Title)
+		if title == "" {
+			log.Printf("[Error] Particular article [%s] has no title i.e. title is empty.\n", filePath)
+			title = slug
 		}
-		if pdata.Title == "mult" {
-			log.Printf("The following document [%s] contains multiple header.\n", filePath)
-			pdata.Title = slug
-		}
-
-		// If Unpublished then skip
-		if !pdata.PubStatus {
-			return
-		}
-
 		// Rendering
 		h := html.New()
 		if err := h.Render(&buf, data, doc); err != nil {
