@@ -41,13 +41,16 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("/fonts/", noCache(http.StripPrefix("/fonts", http.FileServer(http.Dir("fonts")))))
 	mux.Handle("/images/", noCache(http.StripPrefix("/images", http.FileServer(http.Dir("images")))))
+
 	// Post Template
 	tempHTML, err := os.ReadFile("./templates/template.html")
 	if err != nil {
 		log.Fatal(err)
 	}
 	tmpl := template.Must(template.New("page").Parse(string(tempHTML)))
-
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		notFound(w, tmpl)
+	})
 	//Home Template
 	homeHTML, err := os.ReadFile("./templates/home.html")
 	if err != nil {
@@ -134,7 +137,7 @@ func main() {
 		if err != nil {
 			if errors.Is(err, os.ErrNotExist) {
 				log.Printf("[Error] Unable to find file path: %s\n", filePath)
-				http.NotFound(w, r)
+				notFound(w, tmpl)
 				return
 			} else {
 				log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
@@ -152,7 +155,7 @@ func main() {
 
 		// If Unpublished then skip
 		if !pdata.PubStatus {
-			http.NotFound(w, r)
+			notFound(w, tmpl)
 			return
 		}
 		title := strings.TrimSpace(pdata.Title)
@@ -240,4 +243,19 @@ func noCache(next http.Handler) http.Handler {
 		w.Header().Set("Cache-Control", "no-cache")
 		next.ServeHTTP(w, r)
 	})
+}
+
+func notFound(w http.ResponseWriter, tmpl *template.Template) {
+	var page bytes.Buffer
+	err := tmpl.Execute(&page, PageData{
+		Title: "Not found",
+		Body:  template.HTML("<h1>404</h1><p>Nothing here.</p>"),
+	})
+	if err != nil {
+		http.Error(w, "404 Not Found", http.StatusNotFound)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html;charset=utf-8")
+	w.WriteHeader(http.StatusNotFound)
+	w.Write(page.Bytes())
 }
