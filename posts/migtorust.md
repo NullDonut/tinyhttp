@@ -13,7 +13,7 @@ Tags:
 I made a really interesting CLI based task manager with a twist in Jai.It is known as [tm - Task Manager](https://github.com/nulldonut/tm).
 It was a really future intended project with support of tags, YAML parsing, statuses and templates for (issues,discussions,etc.)
 
-But RN why I am rewriting it in rust when Jai is really good language just like why am I larping but I have reasons which I gonna tell to explain my larping.
+But RN why I am rewriting it in rust when Jai is really good language just like why am I larping but I have reasons which I gonna tell to explain my [larping](https://en.wikipedia.org/wiki/Larping_(slang)).
 
 ## The Switch
 I started rewriting it in rust almost 6 days before from this published blog.The rust rewrite is completely different approach then the original jai code.Here are few of the reasons of me switching.
@@ -48,3 +48,9 @@ The following are commands of my task manager.
 
 '*'-> Rust CLI is much better with industry standard CLI parsing via clap.
 Add,List,Search command were performed via hyperfine with 1,00,000 parallel tasks.
+
+## Conclusion 
+My rewrite is completely original* and riyal* (*Terms and conditions apply)
+You can go try it out at its unfinished state at [rtm](https://github.com/nulldonut/rtm)
+
+PS :- RTM just means "rust task manager" hehe :)

@@ -46,3 +46,9 @@ I like C, but then this project would have taken a gazzilion years to make.
 Cause there is no definite to handle HTTP in C.I gotta make my own.
 Moreover many things like dynamic arrays ,AST parsing, goldmark, Mux, Server error handling etc.I had to make myself that's why.
 
+## Conclusion
+IDL ,how to coclude it is my first blog so idk.But yeah this is the site and here is sorcecode. [tinyhttp](https://github.com/nulldonut/tinyhttp) . Go use it try it out ,clone it out. Make your own md blogs , add your own Templates.
+
+:)
+
+PS:Crossroads is hella peak
