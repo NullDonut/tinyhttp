@@ -14,6 +14,7 @@ import (
 
 	meta "github.com/yuin/goldmark-meta/v2"
 	"github.com/yuin/goldmark/v2/ast"
+	"github.com/yuin/goldmark/v2/extension"
 	"github.com/yuin/goldmark/v2/parser"
 	"github.com/yuin/goldmark/v2/renderer/html"
 )
@@ -156,7 +157,11 @@ func main() {
 			title = slug
 		}
 		// Rendering
-		h := html.New()
+		h := html.New(
+			html.WithExtensions(
+				extension.NewTableHTMLRenderer(),
+			),
+		)
 		if err := h.Render(&buf, data, doc); err != nil {
 			log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
 			http.Error(w, "500 Internal Server Error", 500)
@@ -212,6 +217,7 @@ func dataToDoc(data []byte) ast.Node {
 	p := parser.New(
 		parser.WithExtensions(
 			meta.NewParser(),
+			extension.NewTableParser(),
 		),
 	)
 	doc := p.Parse(data)
