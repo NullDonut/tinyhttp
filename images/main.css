@@ -91,3 +91,7 @@
                 line-height: 1.2;
                 font-size:clamp(2rem,9vw,45px);
             }
+            img{
+                max-width:100%;
+                height:auto;
+            }
