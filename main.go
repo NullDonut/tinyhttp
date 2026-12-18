@@ -9,7 +9,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
+	"time"
 	"tinyhttp/modules"
 
 	meta "github.com/yuin/goldmark-meta/v2"
@@ -27,6 +29,7 @@ type PageData struct {
 type PostData struct {
 	Slug  string
 	Title string
+	Date  time.Time
 }
 type HomeData struct {
 	Title string
@@ -36,8 +39,8 @@ type HomeData struct {
 func main() {
 
 	mux := http.NewServeMux()
-	mux.Handle("/fonts/", http.StripPrefix("/fonts", http.FileServer(http.Dir("fonts"))))
-	mux.Handle("/images/", http.StripPrefix("/images", http.FileServer(http.Dir("images"))))
+	mux.Handle("/fonts/", noCache(http.StripPrefix("/fonts", http.FileServer(http.Dir("fonts")))))
+	mux.Handle("/images/", noCache(http.StripPrefix("/images", http.FileServer(http.Dir("images")))))
 	// Post Template
 	tempHTML, err := os.ReadFile("./templates/template.html")
 	if err != nil {
@@ -79,12 +82,10 @@ func main() {
 			if err != nil {
 				if errors.Is(err, os.ErrNotExist) {
 					log.Printf("[Error] Unable to find file path: %s\n", filePath)
-					http.NotFound(w, r)
-					return
+					continue
 				} else {
 					log.Printf("[Error] Unexpected error occured: %s {%s} \n", filePath, err)
-					http.Error(w, "500 Internal Server Error", 500)
-					return
+					continue
 				}
 			}
 			// Slug
@@ -103,8 +104,11 @@ func main() {
 			if !pdata.PubStatus {
 				continue
 			}
-			postList = append(postList, PostData{slug, title})
+			postList = append(postList, PostData{slug, title, pdata.Date})
 		}
+		slices.SortFunc(postList, func(a, b PostData) int {
+			return b.Date.Compare(a.Date)
+		})
 		homeData := HomeData{
 			Title: "Home",
 			Posts: postList,
@@ -173,7 +177,7 @@ func main() {
 		}
 
 		data1 := PageData{
-			Title: pdata.Title,
+			Title: title,
 			Body:  template.HTML(buf.String()),
 			Date:  dateStr,
 		}
@@ -222,4 +226,10 @@ func dataToDoc(data []byte) ast.Node {
 	)
 	doc := p.Parse(data)
 	return doc
+}
+func noCache(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		next.ServeHTTP(w, r)
+	})
 }

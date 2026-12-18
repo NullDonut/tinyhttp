@@ -1,7 +1,7 @@
 ---
 Title: Why I rewrote my Jai CLI tool in Rust
 Published: true
-Date: 2026-12-02
+Date: 2026-12-18
 Summary: Add YAML metadata to the document
 Tags:
     - rust
@@ -41,7 +41,7 @@ The following are commands of my task manager.
 | Command | Jai | Rust |
 | :-- | :--: | --: |
 | Init | Same | Same |
-| Help | Same | Same*|
+| Help | Same | *Same |
 | Add  | 52ms | 23ms |
 | List | 74ms | 20ms |
 | Search | 60ms | 20ms |

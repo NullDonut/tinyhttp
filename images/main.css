@@ -35,6 +35,21 @@
                 margin-top:35px;
                 margin-bottom:35px;
             }
+            table{
+                border-collapse: collapse;
+                margin: 1.5rem 0;
+                display: block;
+                overflow-x: auto;
+                max-width: 100%;
+            }
+            th, td{
+                padding: 8px 16px;
+                border: 1px solid #444 !important;
+            }
+            th{
+                border-bottom: 2px solid #808080 !important;
+                text-align:left;
+            }
             pre{
                 overflow-x:auto;
                 max-width:100%;
